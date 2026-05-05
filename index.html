@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>S2 Dream Fitness Centre & Gym – Chennai</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --dark2: #1A1A1A;
+    --gray: #888;
+    --white: #F5F0E8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 32px;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95) 0%, transparent 100%);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 900; letter-spacing: 2px;
+    color: var(--white);
+  }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--gray); font-size: 12px; letter-spacing: 2px;
+    text-transform: uppercase; text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--black);
+    padding: 10px 24px; font-size: 11px; letter-spacing: 2px;
+    text-transform: uppercase; font-weight: 500;
+    border: none; cursor: pointer; text-decoration: none;
+    transition: background 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 1px; background: var(--white); display: block; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #0A0A0A 0%, #111 40%, #1a1208 100%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 32px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(201,168,76,0.05) 0%, transparent 50%);
+  }
+  .hero-tag {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .hero-tag::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 10vw, 100px);
+    font-weight: 900; line-height: 1;
+    margin-bottom: 28px; position: relative; z-index: 1;
+  }
+  h1 em { color: var(--gold); font-style: italic; }
+  .hero-sub {
+    font-size: 16px; line-height: 1.7; color: #aaa;
+    max-width: 480px; margin-bottom: 48px; position: relative; z-index: 1;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .btn-primary {
+    background: var(--gold); color: var(--black);
+    padding: 18px 36px; font-size: 12px; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 500; border: none;
+    cursor: pointer; text-decoration: none; display: inline-flex;
+    align-items: center; gap: 10px; transition: all 0.3s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-primary svg { width: 16px; height: 16px; }
+  .btn-secondary {
+    background: transparent; color: var(--white);
+    padding: 18px 36px; font-size: 12px; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.25);
+    cursor: pointer; text-decoration: none; display: inline-flex;
+    align-items: center; gap: 10px; transition: all 0.3s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-secondary svg { width: 14px; height: 14px; }
+
+  /* Decorative number */
+  .hero-deco {
+    position: absolute; right: -20px; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(200px, 30vw, 400px);
+    font-weight: 900; color: rgba(201,168,76,0.04);
+    line-height: 1; pointer-events: none; user-select: none;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--dark2);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding: 0 32px;
+  }
+  .stats-inner {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    max-width: 1000px; margin: 0 auto;
+  }
+  .stat {
+    padding: 36px 24px;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    text-align: center;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700; color: var(--white);
+    display: block;
+  }
+  .stat-label {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-top: 6px; display: block;
+  }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    overflow: hidden; background: var(--black);
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .ticker {
+    display: flex; gap: 60px;
+    animation: ticker 30s linear infinite; width: max-content;
+  }
+  .ticker-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; font-style: italic; color: #666;
+    white-space: nowrap; display: flex; align-items: center; gap: 20px;
+  }
+  .ticker-item::after { content: '★'; color: var(--gold); font-size: 12px; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 32px; }
+  .section-tag {
+    font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px; display: block;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 900; line-height: 1.05;
+    margin-bottom: 24px;
+  }
+  h2 em { color: var(--gold); font-style: italic; }
+  .section-body {
+    font-size: 16px; line-height: 1.8; color: #888;
+    max-width: 560px;
+  }
+
+  /* ── WHY S2 ── */
+  #why { background: var(--dark); }
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px; background: rgba(255,255,255,0.06);
+    margin-top: 60px; border: 1px solid rgba(255,255,255,0.06);
+  }
+  .why-card {
+    background: var(--dark); padding: 48px 40px;
+    border: none; position: relative;
+  }
+  .why-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px; letter-spacing: 3px; color: rgba(201,168,76,0.5);
+    display: block; margin-bottom: 24px;
+  }
+  .why-icon {
+    width: 48px; height: 48px;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px; color: var(--gold);
+  }
+  .why-icon svg { width: 22px; height: 22px; }
+  .why-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 700;
+    margin-bottom: 14px; line-height: 1.2;
+  }
+  .why-desc { font-size: 14px; line-height: 1.8; color: #666; }
+
+  /* ── PRICING ── */
+  #pricing { background: var(--black); }
+  .pricing-header { max-width: 600px; margin-bottom: 60px; }
+  .pricing-note { font-size: 13px; color: #555; margin-top: 16px; }
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px; background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .plan {
+    background: var(--dark); padding: 48px 36px;
+    position: relative; transition: background 0.3s;
+  }
+  .plan:hover { background: #161616; }
+  .plan.featured {
+    background: #141008;
+    border: 1px solid rgba(201,168,76,0.3);
+    margin: -1px;
+  }
+  .plan-badge {
+    display: inline-block;
+    background: var(--gold); color: var(--black);
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    padding: 5px 12px; font-weight: 500; margin-bottom: 20px;
+  }
+  .plan-name {
+    font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gray); margin-bottom: 12px; display: block;
+  }
+  .plan-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px; font-weight: 700; line-height: 1;
+    margin-bottom: 4px;
+  }
+  .plan-price sup { font-size: 24px; vertical-align: top; margin-top: 10px; }
+  .plan-period { font-size: 13px; color: var(--gray); margin-bottom: 6px; }
+  .plan-save { font-size: 12px; color: var(--gold); margin-bottom: 32px; display: block; }
+  .plan-divider {
+    height: 1px; background: rgba(255,255,255,0.07);
+    margin-bottom: 28px;
+  }
+  .plan-features { list-style: none; margin-bottom: 40px; }
+  .plan-features li {
+    font-size: 13px; color: #888; padding: 8px 0;
+    display: flex; align-items: flex-start; gap: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .plan-features li::before { content: '✓'; color: var(--gold); font-size: 12px; flex-shrink: 0; }
+  .plan-btn {
+    width: 100%; padding: 16px; font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase; background: transparent;
+    border: 1px solid rgba(255,255,255,0.2); color: var(--white);
+    cursor: pointer; transition: all 0.3s; font-family: 'DM Sans', sans-serif;
+  }
+  .plan-btn:hover, .plan.featured .plan-btn {
+    background: var(--gold); border-color: var(--gold); color: var(--black);
+  }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--dark); overflow: hidden; }
+  .testi-header { max-width: 500px; margin-bottom: 64px; }
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .testi-card {
+    background: var(--black); padding: 40px 36px;
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+  }
+  .testi-quote-icon {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px; line-height: 0.5;
+    color: var(--gold); opacity: 0.3;
+    margin-bottom: 20px; display: block;
+  }
+  .testi-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-style: italic; line-height: 1.5;
+    color: var(--white); margin-bottom: 28px;
+  }
+  .testi-stars { color: var(--gold); font-size: 12px; letter-spacing: 4px; margin-bottom: 12px; }
+  .testi-author { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); }
+
+  /* ── COACH ── */
+  #coach { background: var(--black); }
+  .coach-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center; max-width: 1100px; margin: 0 auto;
+  }
+  .coach-img-wrap {
+    position: relative;
+  }
+  .coach-img-placeholder {
+    width: 100%; aspect-ratio: 3/4;
+    background: linear-gradient(135deg, #1a1a1a 0%, #222 100%);
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .coach-img-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(201,168,76,0.08) 0%, transparent 60%);
+  }
+  .coach-img-placeholder svg { width: 80px; height: 80px; color: rgba(201,168,76,0.2); }
+  .coach-tag-box {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--gold); padding: 20px 28px;
+    color: var(--black);
+  }
+  .coach-tag-box strong { font-family: 'Playfair Display', serif; font-size: 28px; display: block; }
+  .coach-tag-box span { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; }
+  .coach-content { padding-top: 20px; }
+  .coach-bio { font-size: 15px; line-height: 1.9; color: #777; margin-bottom: 36px; }
+  .coach-stats { display: flex; gap: 40px; }
+  .coach-stat strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; color: var(--white); display: block;
+  }
+  .coach-stat span { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+
+  /* ── CTA ── */
+  #cta {
+    background: linear-gradient(135deg, #0f0c04 0%, #1a1206 50%, #0a0a0a 100%);
+    text-align: center;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  #cta h2 { max-width: 700px; margin: 0 auto 20px; }
+  #cta p { color: #666; font-size: 15px; margin-bottom: 48px; }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .urgency-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold); font-size: 11px; letter-spacing: 2px;
+    text-transform: uppercase; padding: 8px 20px;
+    margin-bottom: 32px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark2);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 60px 32px 40px;
+  }
+  .footer-inner {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px; max-width: 1000px; margin: 0 auto 48px;
+  }
+  .footer-brand .logo { font-size: 24px; display: block; margin-bottom: 16px; }
+  .footer-brand p { font-size: 13px; color: #555; line-height: 1.8; }
+  .footer-col h4 {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; font-size: 13px; color: #555; }
+  .footer-col a { color: #555; text-decoration: none; transition: color 0.3s; }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 24px; display: flex;
+    justify-content: space-between; align-items: center;
+    max-width: 1000px; margin: 0 auto;
+    font-size: 12px; color: #333;
+  }
+
+  /* ── WHATSAPP FLOAT ── */
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #25D366; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 24px rgba(37,211,102,0.4);
+    text-decoration: none; transition: transform 0.3s;
+  }
+  .wa-float:hover { transform: scale(1.1); }
+  .wa-float svg { width: 28px; height: 28px; fill: white; }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .why-grid { grid-template-columns: 1fr; }
+    .coach-inner { grid-template-columns: 1fr; gap: 48px; }
+    .footer-inner { grid-template-columns: 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+    section { padding: 70px 24px; }
+    nav { padding: 18px 24px; }
+    #hero { padding: 0 24px 64px; }
+  }
+  @media (max-width: 480px) {
+    .pricing-grid { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; }
+    .btn-primary, .btn-secondary { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">S<span>2</span></div>
+  <ul class="nav-links">
+    <li><a href="#why">Why S2</a></li>
+    <li><a href="#pricing">Memberships</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#coach">Coach</a></li>
+  </ul>
+  <a href="tel:+919876543210" class="nav-cta">Call Now</a>
+  <div class="hamburger" onclick="this.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-deco">S2</div>
+  <div class="hero-tag">S2 Dream Fitness · Est. Chennai</div>
+  <h1>Where <em>Champions</em><br>Are Built Daily.</h1>
+  <p class="hero-sub">A unisex, professionally coached gym on GST Road. Honest training, premium equipment, real community — built for your strongest self.</p>
+  <div class="hero-btns">
+    <a href="https://wa.me/919876543210?text=Hi!%20I%20want%20to%20book%20a%20free%20trial" class="btn-primary">
+      Book Your Free Trial
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+    </a>
+    <a href="tel:+919876543210" class="btn-secondary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5,3 19,12 5,21 5,3"/></svg>
+      Call +91 98765 43210
+    </a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat fade-up">
+      <span class="stat-num">1,200+</span>
+      <span class="stat-label">Members Trained</span>
+    </div>
+    <div class="stat fade-up">
+      <span class="stat-num">12+ yrs</span>
+      <span class="stat-label">Master Experience</span>
+    </div>
+    <div class="stat fade-up">
+      <span class="stat-num">5AM–11PM</span>
+      <span class="stat-label">All Days Open</span>
+    </div>
+    <div class="stat fade-up">
+      <span class="stat-num">₹1.5K</span>
+      <span class="stat-label">Starting / Month</span>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">"Expert in weight loss & weight gain"</span>
+    <span class="ticker-item">"Professional and trained master"</span>
+    <span class="ticker-item">"Best unisex gym I've ever seen"</span>
+    <span class="ticker-item">"Clean, excellent — very accessible"</span>
+    <span class="ticker-item">"Friendly master, nice place to get fit"</span>
+    <span class="ticker-item">"Polite master and very helpful"</span>
+    <span class="ticker-item">"Expert in weight loss & weight gain"</span>
+    <span class="ticker-item">"Professional and trained master"</span>
+    <span class="ticker-item">"Best unisex gym I've ever seen"</span>
+    <span class="ticker-item">"Clean, excellent — very accessible"</span>
+    <span class="ticker-item">"Friendly master, nice place to get fit"</span>
+    <span class="ticker-item">"Polite master and very helpful"</span>
+  </div>
+</div>
+
+<!-- WHY S2 -->
+<section id="why">
+  <span class="section-tag">Why S2</span>
+  <h2>The standard for<br><em>honest fitness</em> in Chennai.</h2>
+  <p class="section-body">We obsess over the basics — coaching, hygiene, equipment, and attention. No gimmicks. No crowded floors. Just a gym that quietly produces results, year after year.</p>
+
+  <div class="why-grid">
+    <div class="why-card fade-up">
+      <span class="why-num">01 / 04</span>
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M8 14l-2 6h12l-2-6"/><path d="M9 14l3 6 3-6"/></svg>
+      </div>
+      <div class="why-title">Certified Professional Trainer</div>
+      <p class="why-desc">A master-coach with 12+ years of guiding real transformations — strength, fat loss, athletic prep.</p>
+    </div>
+    <div class="why-card fade-up">
+      <span class="why-num">02 / 04</span>
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="why-title">Unisex & Welcoming</div>
+      <p class="why-desc">Designed for everyone. Respectful floor culture, dedicated zones, supportive members.</p>
+    </div>
+    <div class="why-card fade-up">
+      <span class="why-num">03 / 04</span>
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/><path d="M9 2l3 2 3-2"/></svg>
+      </div>
+      <div class="why-title">Affordable Memberships</div>
+      <p class="why-desc">Premium equipment, honest pricing. Plans that reward commitment without burning a hole.</p>
+    </div>
+    <div class="why-card fade-up">
+      <span class="why-num">04 / 04</span>
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div class="why-title">Prime GST Road Location</div>
+      <p class="why-desc">Easy parking, walkable from public transport. Open 5 AM to 11 PM, every single day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-header fade-up">
+    <span class="section-tag">Memberships</span>
+    <h2>Premium training.<br><em>Refreshingly fair pricing.</em></h2>
+    <p class="section-body">No hidden joining fees. No registration trickery. Just clear plans, generous access, and the option to upgrade as you grow.</p>
+    <p class="pricing-note">* Contact us for exact pricing confirmation</p>
+  </div>
+
+  <div class="pricing-grid">
+    <div class="plan fade-up">
+      <span class="plan-name">Monthly</span>
+      <div class="plan-price"><sup>₹</sup>1,499</div>
+      <div class="plan-period">/ month</div>
+      <span class="plan-save">Try us, no strings</span>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Full gym access</li>
+        <li>Locker & showers</li>
+        <li>Group floor sessions</li>
+        <li>Cancel anytime</li>
+      </ul>
+      <button class="plan-btn" onclick="window.open('https://wa.me/919876543210?text=Hi!%20I%20want%20the%20Monthly%20plan','_blank')">Choose Monthly</button>
+    </div>
+    <div class="plan fade-up">
+      <span class="plan-name">Quarterly</span>
+      <div class="plan-price"><sup>₹</sup>3,999</div>
+      <div class="plan-period">/ 3 months</div>
+      <span class="plan-save">Save ₹498</span>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Everything in Monthly</li>
+        <li>Diet consultation</li>
+        <li>Body composition check</li>
+        <li>Goal-setting session</li>
+      </ul>
+      <button class="plan-btn" onclick="window.open('https://wa.me/919876543210?text=Hi!%20I%20want%20the%20Quarterly%20plan','_blank')">Choose Quarterly</button>
+    </div>
+    <div class="plan featured fade-up">
+      <div class="plan-badge">Most Chosen</div>
+      <span class="plan-name">Half-Yearly</span>
+      <div class="plan-price"><sup>₹</sup>6,999</div>
+      <div class="plan-period">/ 6 months</div>
+      <span class="plan-save">Most chosen · Save ₹1,995</span>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Everything in Quarterly</li>
+        <li>Custom workout plan</li>
+        <li>Monthly progress reviews</li>
+        <li>Priority floor time</li>
+      </ul>
+      <button class="plan-btn" onclick="window.open('https://wa.me/919876543210?text=Hi!%20I%20want%20the%20Half-Yearly%20plan','_blank')">Choose Half-Yearly</button>
+    </div>
+    <div class="plan fade-up">
+      <span class="plan-name">Annual</span>
+      <div class="plan-price"><sup>₹</sup>11,999</div>
+      <div class="plan-period">/ 12 months</div>
+      <span class="plan-save">Best value · Save ₹5,989</span>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Everything in Half-Yearly</li>
+        <li>Unlimited personal coaching</li>
+        <li>Nutrition guidance</li>
+        <li>Free guest passes (2/month)</li>
+      </ul>
+      <button class="plan-btn" onclick="window.open('https://wa.me/919876543210?text=Hi!%20I%20want%20the%20Annual%20plan','_blank')">Choose Annual</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testi-header fade-up">
+    <span class="section-tag">Real Members · Real Results</span>
+    <h2>What Chennai<br>is saying about <em>S2.</em></h2>
+  </div>
+
+  <div class="testi-grid">
+    <div class="testi-card fade-up">
+      <span class="testi-quote-icon">"</span>
+      <p class="testi-text">Best unisex gym I've ever seen. The coaching from master is on another level entirely.</p>
+      <div class="testi-stars">★★★★★</div>
+      <span class="testi-author">— Valentina P. Rayen · Local Guide</span>
+    </div>
+    <div class="testi-card fade-up">
+      <span class="testi-quote-icon">"</span>
+      <p class="testi-text">Well trained trainer. Expert in weight loss and weight gain. Results speak for themselves.</p>
+      <div class="testi-stars">★★★★★</div>
+      <span class="testi-author">— Sethu Raj · Local Guide</span>
+    </div>
+    <div class="testi-card fade-up">
+      <span class="testi-quote-icon">"</span>
+      <p class="testi-text">Clean and excellent gym. Very near to GST road and easily accessible. Fees is very nominal.</p>
+      <div class="testi-stars">★★★★★</div>
+      <span class="testi-author">— Local Guide · 73 Reviews</span>
+    </div>
+    <div class="testi-card fade-up">
+      <span class="testi-quote-icon">"</span>
+      <p class="testi-text">Nice place to workout. Polite master and very helpful brothers. The community here is real.</p>
+      <div class="testi-stars">★★★★★</div>
+      <span class="testi-author">— Zafar Sathiq · Local Guide</span>
+    </div>
+    <div class="testi-card fade-up">
+      <span class="testi-quote-icon">"</span>
+      <p class="testi-text">A professional and trained master. One of the few gyms where the coach truly cares about your progress.</p>
+      <div class="testi-stars">★★★★★</div>
+      <span class="testi-author">— Allen Geoffrey Vincent · Local Guide</span>
+    </div>
+    <div class="testi-card fade-up">
+      <span class="testi-quote-icon">"</span>
+      <p class="testi-text">Very good gym at affordable price. Great equipment, great guidance. Highly recommend S2.</p>
+      <div class="testi-stars">★★★★★</div>
+      <span class="testi-author">— Axle Support & Services</span>
+    </div>
+  </div>
+</section>
+
+<!-- COACH -->
+<section id="coach">
+  <div class="coach-inner">
+    <div class="coach-img-wrap fade-up">
+      <div class="coach-img-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div class="coach-tag-box">
+        <strong>12+</strong>
+        <span>Years Experience</span>
+      </div>
+    </div>
+    <div class="coach-content fade-up">
+      <span class="section-tag">Meet Your Master</span>
+      <h2>The coach<br>behind every <em>transformation.</em></h2>
+      <p class="coach-bio">For over 12 years, the master at S2 Dream Fitness has been quietly changing lives on GST Road. Known for his friendly nature, deep expertise in weight loss and weight gain, and his ability to meet every member exactly where they are — beginner, intermediate, or athlete.</p>
+      <p class="coach-bio" style="margin-top: 16px;">He doesn't just train bodies. He builds confidence, discipline, and results that last a lifetime.</p>
+      <div class="coach-stats">
+        <div class="coach-stat">
+          <strong>1,200+</strong>
+          <span>Lives Changed</span>
+        </div>
+        <div class="coach-stat">
+          <strong>12+</strong>
+          <span>Years Coaching</span>
+        </div>
+        <div class="coach-stat">
+          <strong>4.8★</strong>
+          <span>Google Rating</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="urgency-badge">⚡ Limited Memberships Available</div>
+  <h2>Your strongest self<br>starts <em>this week.</em></h2>
+  <p>Don't wait for Monday. Don't wait for motivation. Come in, meet the master, feel the difference.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/919876543210?text=Hi!%20I%20want%20to%20book%20a%20free%20trial%20at%20S2%20Dream%20Fitness" class="btn-primary">
+      Book Free Trial on WhatsApp
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+    </a>
+    <a href="tel:+919876543210" class="btn-secondary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.9a16 16 0 0 0 6 6l.86-.86a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Call Us Now
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo">S<span style="color:var(--gold)">2</span></span>
+      <p>S2 Dream Fitness Centre & Gym — Chennai's standard for honest, professional, affordable fitness. Open every day, 5 AM to 11 PM.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#why">Why S2</a></li>
+        <li><a href="#pricing">Memberships</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#coach">Our Coach</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li>GST Road, Chennai</li>
+        <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+        <li>Mon–Sun: 5AM – 11PM</li>
+        <li><a href="https://wa.me/919876543210">WhatsApp Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 S2 Dream Fitness Centre & Gym. All rights reserved.</span>
+    <span style="color:#222">Designed with ♥ in Chennai</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/919876543210?text=Hi!%20I%20want%20to%20know%20more%20about%20S2%20Dream%20Fitness" class="wa-float" target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+// Fade up on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
